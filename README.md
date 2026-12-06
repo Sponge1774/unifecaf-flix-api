@@ -12,6 +12,8 @@ API REST de consulta ao acervo de filmes da plataforma de streaming **UniFECAF F
 
 </div>
 
+<p align="center"><b>🇧🇷 Português</b> · <a href="#-english-version">🇺🇸 English</a></p>
+
 Projeto da disciplina *Web Programming for Back End* (UniFECAF), com três consultas ao acervo: listar, buscar por id e filtrar por nome, parte do nome ou sinopse.
 
 ## Sumário
@@ -243,3 +245,251 @@ O `database/script.sql` foi elaborado pelo autor, conforme orientação do tutor
 
 ## Licença
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
+
+---
+
+<a id="-english-version"></a>
+
+<div align="center">
+
+# 🎬 UniFECAF Flix API — English version
+
+REST API for browsing the movie catalog of the **UniFECAF Flix** streaming platform, built with **Node.js (Express)** and **MySQL**, following the **MVC** pattern.
+
+<b><a href="#-unifecaf-flix-api">🇧🇷 Português</a></b> · 🇺🇸 English
+
+</div>
+
+Project for the *Web Programming for Back End* course (UniFECAF), with three catalog queries: list, get by id, and filter by name, part of the name or synopsis.
+
+> **Note:** the API's error messages and the movie data are in Brazilian Portuguese, as in the original project. Examples below keep them unchanged.
+
+## Table of contents
+- [Features](#features)
+- [Demo](#demo)
+- [Technologies](#technologies)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Endpoints](#endpoints-1)
+- [Tests](#tests)
+- [Folder structure](#folder-structure)
+- [Technical decisions](#technical-decisions)
+- [SQL script](#sql-script)
+- [Author](#author)
+- [License](#license)
+
+## Features
+- Movie listing with id-based pagination.
+- Get a single movie by id.
+- Filter by name, part of the name or synopsis, ignoring case and accents.
+- Input validation and proper HTTP status codes (200, 400, 404, 500).
+- API and database health check (`/health`).
+- Interactive OpenAPI/Swagger documentation (`/docs`).
+- Postman tests and automated tests, also run by continuous integration.
+
+## Demo
+
+Movie listing in Postman (200) and the interactive documentation at `/docs`:
+
+<p align="center">
+  <img src="prints/T01_listar_200.png" alt="Postman: list movies, status 200" width="48%">
+  <img src="prints/A04_docs.png" alt="Swagger documentation at /docs" width="48%">
+</p>
+
+Full collection run in Postman, with 15 tests passed and none failed:
+
+<p align="center">
+  <img src="prints/A06_postman_runner.png" alt="Postman Runner: 15 passed, 0 failed" width="48%">
+</p>
+
+All test screenshots are in [`prints/`](prints/LEIAME.md) (file descriptions in Portuguese).
+
+## Technologies
+| Technology | Purpose |
+|---|---|
+| Node.js 18+ | Runtime |
+| Express 5 | HTTP server and routing |
+| MySQL 8 | Relational database |
+| mysql2 | Database driver, with connection pool |
+| dotenv | Environment variables |
+| cors | Cross-origin access |
+| swagger-ui-express and yaml | OpenAPI documentation at `/docs` |
+| Postman | Manual endpoint testing |
+| GitHub Actions | Continuous integration |
+
+## Architecture
+The API follows the MVC pattern. The "view" is the JSON response.
+
+```
+Client → Routes → Controller → Model → MySQL
+```
+
+| Layer | Folder | Responsibility |
+|---|---|---|
+| Routes | `src/routes/` | Maps each verb and path to a Controller method |
+| Controller | `src/controllers/` | Validates input, calls the Model and picks the HTTP status |
+| Model | `src/models/` | Single point of database access, with parameterized queries |
+
+## Getting started
+
+### Requirements
+- Node.js 18 or later and npm
+- MySQL 8.0.16 or later
+
+### Step by step
+1. Clone the repository and enter the folder (use your repository's URL):
+   ```bash
+   git clone <REPOSITORY-URL>
+   cd unifecaf-flix
+   ```
+2. Create the database and load the data. `database/script.sql` was written by the author, as instructed by the course tutor:
+   ```bash
+   sudo mysql < database/script.sql
+   ```
+3. Create a user for the API (replace the password):
+   ```sql
+   CREATE USER 'flix'@'localhost' IDENTIFIED BY 'YourPasswordHere';
+   GRANT ALL PRIVILEGES ON unifecaf_flix.* TO 'flix'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
+4. Create `.env` from the template and fill in `DB_PASSWORD` (see [About the `.env` file](#about-the-env-file)):
+   ```bash
+   cp .env.example .env
+   ```
+5. Install dependencies and start:
+   ```bash
+   npm install
+   npm start
+   ```
+6. Check:
+   ```bash
+   curl http://localhost:3000/health
+   ```
+   The expected response is `{"status":"ok","banco":"ok"}`. The interactive documentation is at `http://localhost:3000/docs`.
+
+## Environment variables
+Defined in the `.env` file (template in `.env.example`).
+
+### About the `.env` file
+- **`.env` is not in the repository.** It holds the database password and, for security, is listed in `.gitignore`: it must never be committed or sent.
+- **`.env.example` replaces it.** It is a template with the variable names and no real password.
+- **Each person creates their own `.env`:** copy the template and set `DB_PASSWORD` to the password of the user created in step 3 of [Getting started](#getting-started).
+- Without `.env`, the API cannot connect to the database and `/health` answers `503`.
+- The `node_modules/` folder is not versioned either: `npm install` recreates it from `package.json`.
+
+| Variable | Description | Default |
+|---|---|---|
+| `PORT` | API port | `3000` |
+| `DB_HOST` | MySQL host | `127.0.0.1` |
+| `DB_PORT` | MySQL port | `3306` |
+| `DB_USER` | Database user | (required) |
+| `DB_PASSWORD` | User password | (required) |
+| `DB_NAME` | Database name | `unifecaf_flix` |
+
+## Endpoints
+
+All movie endpoints use the `/v1/controle-filmes` prefix.
+
+| Method | Route | Parameter | Success | Errors |
+|---|---|---|---|---|
+| GET | `/v1/controle-filmes/filme` | `limite` (1 to 100, default 50) and `apos_id` (both optional) | 200 | 400, 500 |
+| GET | `/v1/controle-filmes/filme/:id` | `id` (positive integer) | 200 | 400, 404, 500 |
+| GET | `/v1/controle-filmes/filtro/filme?nome=xxx` | `nome` (2 to 100 characters) | 200 | 400, 404, 500 |
+
+Auxiliary endpoints, outside the prefix:
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/health` | 200 if the API and database respond, 503 if the database does not |
+| GET | `/docs` | Interactive documentation (Swagger UI), generated from `docs/openapi.yaml` |
+
+### Examples
+
+Paginated listing. When `proximo_apos_id` is not `null`, send it as `apos_id` to get the next page:
+
+```bash
+curl "http://localhost:3000/v1/controle-filmes/filme?limite=2"
+```
+```json
+{
+  "total": 2,
+  "proximo_apos_id": 2,
+  "filmes": [
+    { "id": 1, "nome": "O Poderoso Chefão", "...": "..." },
+    { "id": 2, "nome": "Forrest Gump", "...": "..." }
+  ]
+}
+```
+
+Get by id:
+
+```bash
+curl http://localhost:3000/v1/controle-filmes/filme/3
+```
+```json
+{
+  "filme": {
+    "id": 3,
+    "nome": "Matrix",
+    "sinopse": "Um programador descobre que a realidade é uma simulação e se junta à resistência contra as máquinas.",
+    "duracao": "02:16:00",
+    "data_lancamento": "1999-03-31",
+    "valor_unitario": 16.9
+  }
+}
+```
+
+Filter by name, part of the name or synopsis (here, without accent and in lowercase):
+
+```bash
+curl "http://localhost:3000/v1/controle-filmes/filtro/filme?nome=chefao"
+```
+
+### HTTP status and errors
+Error responses use the format `{ "erro": "message" }` (messages in Portuguese).
+
+| Status | When | Example |
+|---|---|---|
+| 200 | Successful query | `GET /filme/3` |
+| 400 | Missing or invalid parameter | `GET /filme/abc` → `O id deve ser um número inteiro positivo.` ("The id must be a positive integer.") |
+| 404 | Movie not found, filter with no results or unknown route | `GET /filme/999` → `Filme com id 999 não encontrado.` ("Movie with id 999 not found.") |
+| 500 | Unexpected failure, such as a database error | `Erro interno do servidor.` ("Internal server error.", with no internal details) |
+
+## Tests
+- **Postman:** import `postman/UniFECAF-Flix.postman_collection.json` (10 scenarios, with automatic checks). The API must be running. Run screenshots are in `prints/`.
+- **Automated (Node.js):** `npm test` runs `tests/api.test.js`, with one test per endpoint. It uses only native Node.js features, starts the API on its own port (3999) and requires MySQL running, the script loaded and `.env` configured.
+- **Continuous integration:** on every push or pull request, the `.github/workflows/ci.yml` workflow starts a MySQL 8, loads `database/script.sql` and runs `npm test`.
+
+## Folder structure
+```
+.github/workflows/ci.yml            continuous integration (GitHub Actions)
+database/script.sql                 database, table and data creation
+docs/openapi.yaml                   OpenAPI 3.0 documentation (served at /docs)
+postman/                            Postman test collection
+prints/                             test screenshots
+src/
+  config/db.js                      MySQL connection (pool)
+  models/                           database queries
+  controllers/                      input validation and HTTP status
+  routes/                           API and /health routes
+  app.js                            Express startup
+tests/api.test.js                   automated tests (npm test)
+LICENSE                             MIT license
+.env.example                        environment variables template
+```
+
+## Technical decisions
+- **Search:** FULLTEXT index (ngram parser) on `nome` and `sinopse`, which finds fragments inside words, ignoring case and accents. *Stopwords* are turned off so that short terms, such as "de", are found.
+- **Pagination:** by id (`WHERE id > ? ORDER BY id LIMIT ?`), which stays fast on large catalogs. The maximum is 100 movies per request.
+- **Security:** parameterized queries against SQL injection, validation of all inputs, credentials in environment variables, a database user with access only to the API's database, and internal errors without technical details in the response.
+- **Scalability:** stateless API, connection *pool* (up to 10) and route versioning (`/v1`).
+
+## SQL script
+`database/script.sql` was written by the author, as instructed by the course tutor, and creates the `unifecaf_flix` database, the `filme` table and inserts eight movies.
+
+## Author
+**Eduardo Souza Mattos** — Systems Analysis and Development, UniFECAF.
+
+## License
+Released under the MIT license. See the [LICENSE](LICENSE) file.
