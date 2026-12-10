@@ -1,0 +1,2 @@
+# Garante que o GitHub classifique o script do banco como SQL na barra de linguagens.
+*.sql linguist-language=SQL

@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "UniFECAF Flix - Testes da API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "http://localhost:3000/v1/controle-filmes" }],
+  "item": [
+    {
+      "name": "T1 - Listar todos os filmes (200)",
+      "request": { "method": "GET", "url": "{{base}}/filme" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Retorna lista de filmes', () => pm.expect(pm.response.json().filmes).to.be.an('array').that.is.not.empty);"
+      ] } }]
+    },
+    {
+      "name": "T2 - Buscar filme por id existente (200)",
+      "request": { "method": "GET", "url": "{{base}}/filme/3" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Retorna o filme 3', () => pm.expect(pm.response.json().filme.id).to.eql(3));"
+      ] } }]
+    },
+    {
+      "name": "T3 - Filtrar por nome (200)",
+      "request": { "method": "GET", "url": { "raw": "{{base}}/filtro/filme?nome=matrix", "host": ["{{base}}"], "path": ["filtro", "filme"], "query": [{ "key": "nome", "value": "matrix" }] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Encontrou Matrix', () => pm.expect(pm.response.json().filmes[0].nome).to.eql('Matrix'));"
+      ] } }]
+    },
+    {
+      "name": "T4 - Filtrar por parte do nome, sem acento (200)",
+      "request": { "method": "GET", "url": { "raw": "{{base}}/filtro/filme?nome=chefao", "host": ["{{base}}"], "path": ["filtro", "filme"], "query": [{ "key": "nome", "value": "chefao" }] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Encontrou O Poderoso Chefão', () => pm.expect(pm.response.json().filmes[0].id).to.eql(1));"
+      ] } }]
+    },
+    {
+      "name": "T5 - Filtrar pela sinopse (200)",
+      "request": { "method": "GET", "url": { "raw": "{{base}}/filtro/filme?nome=minhoca", "host": ["{{base}}"], "path": ["filtro", "filme"], "query": [{ "key": "nome", "value": "minhoca" }] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Encontrou Interestelar', () => pm.expect(pm.response.json().filmes[0].nome).to.eql('Interestelar'));"
+      ] } }]
+    },
+    {
+      "name": "T6 - Id inexistente (404)",
+      "request": { "method": "GET", "url": "{{base}}/filme/999" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 404', () => pm.response.to.have.status(404));"
+      ] } }]
+    },
+    {
+      "name": "T7 - Id inválido (400)",
+      "request": { "method": "GET", "url": "{{base}}/filme/abc" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 400', () => pm.response.to.have.status(400));"
+      ] } }]
+    },
+    {
+      "name": "T8 - Filtro sem o parâmetro nome (400)",
+      "request": { "method": "GET", "url": "{{base}}/filtro/filme" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 400', () => pm.response.to.have.status(400));"
+      ] } }]
+    },
+    {
+      "name": "T9 - Filtro com termo de 1 caractere (400)",
+      "request": { "method": "GET", "url": { "raw": "{{base}}/filtro/filme?nome=a", "host": ["{{base}}"], "path": ["filtro", "filme"], "query": [{ "key": "nome", "value": "a" }] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 400', () => pm.response.to.have.status(400));"
+      ] } }]
+    },
+    {
+      "name": "T10 - Filtro sem resultados (404)",
+      "request": { "method": "GET", "url": { "raw": "{{base}}/filtro/filme?nome=zzzxx", "host": ["{{base}}"], "path": ["filtro", "filme"], "query": [{ "key": "nome", "value": "zzzxx" }] } },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 404', () => pm.response.to.have.status(404));"
+      ] } }]
+    }
+  ]
+}

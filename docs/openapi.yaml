@@ -1,0 +1,172 @@
+openapi: 3.0.3
+info:
+  title: API de Filmes UniFECAF Flix
+  description: >-
+    API REST de consulta ao acervo de filmes da plataforma UniFECAF Flix.
+    Desenvolvida em Node.js (Express) com MySQL, no padrão MVC.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Ambiente local
+tags:
+  - name: Filmes
+    description: Consulta ao acervo (prefixo /v1/controle-filmes)
+  - name: Sistema
+    description: Verificação de saúde da API
+paths:
+  /v1/controle-filmes/filme:
+    get:
+      tags: [Filmes]
+      summary: Listar todos os filmes
+      description: Devolve os filmes ordenados por id, em páginas (paginação por chave).
+      parameters:
+        - name: limite
+          in: query
+          required: false
+          description: Quantidade de filmes por página (1 a 100).
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: apos_id
+          in: query
+          required: false
+          description: Devolve apenas filmes com id maior que este valor. Use o proximo_apos_id da resposta anterior.
+          schema: { type: integer, minimum: 0, default: 0 }
+      responses:
+        '200':
+          description: Página de filmes.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ListaFilmes' }
+        '400':
+          description: Parâmetro inválido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '500':
+          description: Erro interno do servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+  /v1/controle-filmes/filme/{id}:
+    get:
+      tags: [Filmes]
+      summary: Buscar um filme pelo id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador do filme (inteiro positivo).
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Filme encontrado.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  filme: { $ref: '#/components/schemas/Filme' }
+        '400':
+          description: Id inválido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '404':
+          description: Filme inexistente.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '500':
+          description: Erro interno do servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+  /v1/controle-filmes/filtro/filme:
+    get:
+      tags: [Filmes]
+      summary: Filtrar filmes por nome, parte do nome ou sinopse
+      description: >-
+        Busca com índice FULLTEXT (ngram). Ignora maiúsculas e acentos e encontra
+        trechos no meio das palavras. Devolve até 100 filmes.
+      parameters:
+        - name: nome
+          in: query
+          required: true
+          description: Termo de busca (2 a 100 caracteres).
+          schema: { type: string, minLength: 2, maxLength: 100 }
+          example: matrix
+      responses:
+        '200':
+          description: Filmes que correspondem ao termo.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 1 }
+                  filmes:
+                    type: array
+                    items: { $ref: '#/components/schemas/Filme' }
+        '400':
+          description: Termo ausente ou fora do tamanho permitido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '404':
+          description: Nenhum filme corresponde ao termo.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+        '500':
+          description: Erro interno do servidor.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+  /health:
+    get:
+      tags: [Sistema]
+      summary: Verificar se a API e o banco estão no ar
+      responses:
+        '200':
+          description: API e banco respondem.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  banco: { type: string, example: ok }
+        '503':
+          description: O banco de dados não responde.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: indisponivel }
+                  banco: { type: string, example: falha }
+components:
+  schemas:
+    Filme:
+      type: object
+      properties:
+        id: { type: integer, example: 3 }
+        nome: { type: string, example: Matrix }
+        sinopse: { type: string, example: Um programador descobre que a realidade é uma simulação e se junta à resistência contra as máquinas. }
+        duracao: { type: string, description: Formato HH:MM:SS., example: '02:16:00' }
+        data_lancamento: { type: string, format: date, example: '1999-03-31' }
+        valor_unitario: { type: number, example: 16.9 }
+    ListaFilmes:
+      type: object
+      properties:
+        total: { type: integer, description: Quantidade de filmes nesta página. }
+        proximo_apos_id:
+          type: integer
+          nullable: true
+          description: Valor a enviar em apos_id para a próxima página; null quando não há mais páginas.
+        filmes:
+          type: array
+          items: { $ref: '#/components/schemas/Filme' }
+    Erro:
+      type: object
+      properties:
+        erro: { type: string, example: Filme com id 999 não encontrado. }
