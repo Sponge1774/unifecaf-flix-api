@@ -19,6 +19,7 @@ Projeto da disciplina *Web Programming for Back End* (UniFECAF), com três consu
 ## Sumário
 - [Funcionalidades](#funcionalidades)
 - [Demonstração](#demonstração)
+- [Vídeo pitch](#vídeo-pitch)
 - [Tecnologias](#tecnologias)
 - [Arquitetura](#arquitetura)
 - [Como executar](#como-executar)
@@ -56,6 +57,11 @@ Execução da coleção completa no Postman, com 15 testes aprovados e nenhuma f
 </p>
 
 Todos os prints de teste ficam em [`prints/`](prints/LEIAME.md).
+
+## Vídeo pitch
+Apresentação da API, da arquitetura MVC e da demonstração no Postman (até 4 minutos), publicada no YouTube como vídeo não listado:
+
+▶️ **[https://youtu.be/A5HsarajuMo](https://youtu.be/A5HsarajuMo)**
 
 ## Tecnologias
 | Tecnologia | Uso |
@@ -267,6 +273,7 @@ Project for the *Web Programming for Back End* course (UniFECAF), with three cat
 ## Table of contents
 - [Features](#features)
 - [Demo](#demo)
+- [Pitch video](#pitch-video)
 - [Technologies](#technologies)
 - [Architecture](#architecture)
 - [Getting started](#getting-started)
@@ -304,6 +311,11 @@ Full collection run in Postman, with 15 tests passed and none failed:
 </p>
 
 All test screenshots are in [`prints/`](prints/LEIAME.md) (file descriptions in Portuguese).
+
+## Pitch video
+Presentation of the API, the MVC architecture and the Postman demo (up to 4 minutes, in Portuguese), published on YouTube as an unlisted video:
+
+▶️ **[https://youtu.be/A5HsarajuMo](https://youtu.be/A5HsarajuMo)**
 
 ## Technologies
 | Technology | Purpose |
