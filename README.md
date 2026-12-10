@@ -113,10 +113,10 @@ Cliente → Routes → Controller → Model → MySQL
 - MySQL 8.0.16 ou superior
 
 ### Passo a passo
-1. Clone o repositório e entre na pasta (use a URL do seu repositório):
+1. Clone o repositório e entre na pasta:
    ```bash
-   git clone <URL-DO-REPOSITORIO>
-   cd unifecaf-flix
+   git clone https://github.com/Sponge1774/unifecaf-flix-api.git
+   cd unifecaf-flix-api
    ```
 2. Crie o banco e carregue os dados. O `database/script.sql` foi elaborado pelo autor, conforme orientação do tutor da disciplina:
    ```bash
@@ -384,10 +384,10 @@ Client → Routes → Controller → Model → MySQL
 - MySQL 8.0.16 or later
 
 ### Step by step
-1. Clone the repository and enter the folder (use your repository's URL):
+1. Clone the repository and enter the folder:
    ```bash
-   git clone <REPOSITORY-URL>
-   cd unifecaf-flix
+   git clone https://github.com/Sponge1774/unifecaf-flix-api.git
+   cd unifecaf-flix-api
    ```
 2. Create the database and load the data. `database/script.sql` was written by the author, as instructed by the course tutor:
    ```bash
