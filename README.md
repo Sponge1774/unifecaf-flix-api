@@ -58,6 +58,23 @@ Execução da coleção completa no Postman, com 15 testes aprovados e nenhuma f
 
 Todos os prints de teste ficam em [`prints/`](prints/LEIAME.md).
 
+### Prints dos testes no Postman
+
+| Teste | Requisição | Cenário | Status | Print |
+|---|---|---|---|---|
+| T01 | `GET /filme` | Listar todos os filmes | 200 | [ver print](prints/T01_listar_200.png) |
+| T02 | `GET /filme/3` | Buscar por id existente | 200 | [ver print](prints/T02_buscar_por_id_200.png) |
+| T03 | `GET /filtro/filme?nome=matrix` | Filtrar por nome | 200 | [ver print](prints/T03_filtro_nome_200.png) |
+| T04 | `GET /filtro/filme?nome=chefao` | Parte do nome, sem acento | 200 | [ver print](prints/T04_filtro_sem_acento_200.png) |
+| T05 | `GET /filtro/filme?nome=minhoca` | Filtrar pela sinopse | 200 | [ver print](prints/T05_filtro_sinopse_200.png) |
+| T06 | `GET /filme/999` | Id inexistente | 404 | [ver print](prints/T06_id_inexistente_404.png) |
+| T07 | `GET /filme/abc` | Id inválido | 400 | [ver print](prints/T07_id_invalido_400.png) |
+| T08 | `GET /filtro/filme` | Sem o parâmetro nome | 400 | [ver print](prints/T08_filtro_sem_nome_400.png) |
+| T09 | `GET /filtro/filme?nome=a` | Termo de 1 caractere | 400 | [ver print](prints/T09_filtro_1_caractere_400.png) |
+| T10 | `GET /filtro/filme?nome=zzzxx` | Filtro sem resultados | 404 | [ver print](prints/T10_filtro_sem_resultado_404.png) |
+| Runner | Coleção completa | 15 passed, 0 failed | — | [ver print](prints/A06_postman_runner.png) |
+
+
 ## Vídeo pitch
 Apresentação da API, da arquitetura MVC e da demonstração no Postman (até 4 minutos), publicada no YouTube como vídeo não listado:
 
@@ -311,6 +328,23 @@ Full collection run in Postman, with 15 tests passed and none failed:
 </p>
 
 All test screenshots are in [`prints/`](prints/LEIAME.md) (file descriptions in Portuguese).
+
+### Postman test screenshots
+
+| Test | Request | Scenario | Status | Screenshot |
+|---|---|---|---|---|
+| T01 | `GET /filme` | List all movies | 200 | [view](prints/T01_listar_200.png) |
+| T02 | `GET /filme/3` | Get by existing id | 200 | [view](prints/T02_buscar_por_id_200.png) |
+| T03 | `GET /filtro/filme?nome=matrix` | Filter by name | 200 | [view](prints/T03_filtro_nome_200.png) |
+| T04 | `GET /filtro/filme?nome=chefao` | Partial name, no accent | 200 | [view](prints/T04_filtro_sem_acento_200.png) |
+| T05 | `GET /filtro/filme?nome=minhoca` | Filter by synopsis | 200 | [view](prints/T05_filtro_sinopse_200.png) |
+| T06 | `GET /filme/999` | Non-existent id | 404 | [view](prints/T06_id_inexistente_404.png) |
+| T07 | `GET /filme/abc` | Invalid id | 400 | [view](prints/T07_id_invalido_400.png) |
+| T08 | `GET /filtro/filme` | Missing name parameter | 400 | [view](prints/T08_filtro_sem_nome_400.png) |
+| T09 | `GET /filtro/filme?nome=a` | 1-character term | 400 | [view](prints/T09_filtro_1_caractere_400.png) |
+| T10 | `GET /filtro/filme?nome=zzzxx` | Filter with no results | 404 | [view](prints/T10_filtro_sem_resultado_404.png) |
+| Runner | Full collection | 15 passed, 0 failed | — | [view](prints/A06_postman_runner.png) |
+
 
 ## Pitch video
 Presentation of the API, the MVC architecture and the Postman demo (up to 4 minutes, in Portuguese), published on YouTube as an unlisted video:
