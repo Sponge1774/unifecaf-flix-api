@@ -20,6 +20,7 @@ Projeto da disciplina *Web Programming for Back End* (UniFECAF), com três consu
 - [Funcionalidades](#funcionalidades)
 - [Demonstração](#demonstração)
 - [Vídeo pitch](#vídeo-pitch)
+- [Relatório teórico](#relatório-teórico)
 - [Tecnologias](#tecnologias)
 - [Arquitetura](#arquitetura)
 - [Como executar](#como-executar)
@@ -29,6 +30,7 @@ Projeto da disciplina *Web Programming for Back End* (UniFECAF), com três consu
 - [Estrutura de pastas](#estrutura-de-pastas)
 - [Decisões técnicas](#decisões-técnicas)
 - [Script SQL](#script-sql)
+- [Uso de IA](#uso-de-ia)
 - [Autor](#autor)
 - [Licença](#licença)
 
@@ -80,6 +82,9 @@ Apresentação da API, da arquitetura MVC e da demonstração no Postman (até 4
 
 ▶️ **[https://youtu.be/A5HsarajuMo](https://youtu.be/A5HsarajuMo)**
 
+## Relatório teórico
+O relatório teórico do trabalho (formato ABNT) está em PDF na pasta `docs/`: [`docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf`](docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf).
+
 ## Tecnologias
 | Tecnologia | Uso |
 |---|---|
@@ -113,10 +118,10 @@ Cliente → Routes → Controller → Model → MySQL
 - MySQL 8.0.16 ou superior
 
 ### Passo a passo
-1. Clone o repositório e entre na pasta (use a URL do seu repositório):
+1. Clone o repositório e entre na pasta:
    ```bash
-   git clone <URL-DO-REPOSITORIO>
-   cd unifecaf-flix
+   git clone https://github.com/Sponge1774/unifecaf-flix-api.git
+   cd unifecaf-flix-api
    ```
 2. Crie o banco e carregue os dados. O `database/script.sql` foi elaborado pelo autor, conforme orientação do tutor da disciplina:
    ```bash
@@ -241,6 +246,8 @@ As respostas de erro seguem o formato `{ "erro": "mensagem" }`.
 .github/workflows/ci.yml            integração contínua (GitHub Actions)
 database/script.sql                 criação do banco, da tabela e dos dados
 docs/openapi.yaml                   documentação OpenAPI 3.0 (exibida em /docs)
+docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf
+                                    relatório teórico (ABNT)
 postman/                            coleção de testes do Postman
 prints/                             capturas de tela dos testes
 src/
@@ -262,6 +269,9 @@ LICENSE                             licença MIT
 
 ## Script SQL
 O `database/script.sql` foi elaborado pelo autor, conforme orientação do tutor da disciplina, e cria o banco `unifecaf_flix`, a tabela `filme` e insere oito filmes.
+
+## Uso de IA
+Este projeto foi desenvolvido com o apoio da ferramenta de IA generativa Claude (Anthropic) na estrutura do código, nos testes, na documentação e no roteiro do vídeo. A revisão, a execução, os testes e as decisões finais foram do autor. A declaração completa (ferramenta, finalidade e etapa) está na seção 8 do [relatório teórico](docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf).
 
 ## Autor
 **Eduardo Souza Mattos** — Análise e Desenvolvimento de Sistemas, UniFECAF.
@@ -291,6 +301,7 @@ Project for the *Web Programming for Back End* course (UniFECAF), with three cat
 - [Features](#features)
 - [Demo](#demo)
 - [Pitch video](#pitch-video)
+- [Theory report](#theory-report)
 - [Technologies](#technologies)
 - [Architecture](#architecture)
 - [Getting started](#getting-started)
@@ -300,6 +311,7 @@ Project for the *Web Programming for Back End* course (UniFECAF), with three cat
 - [Folder structure](#folder-structure)
 - [Technical decisions](#technical-decisions)
 - [SQL script](#sql-script)
+- [Use of AI](#use-of-ai)
 - [Author](#author)
 - [License](#license)
 
@@ -351,6 +363,9 @@ Presentation of the API, the MVC architecture and the Postman demo (up to 4 minu
 
 ▶️ **[https://youtu.be/A5HsarajuMo](https://youtu.be/A5HsarajuMo)**
 
+## Theory report
+The course's theory report (ABNT format, in Portuguese) is available as a PDF in the `docs/` folder: [`docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf`](docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf).
+
 ## Technologies
 | Technology | Purpose |
 |---|---|
@@ -384,10 +399,10 @@ Client → Routes → Controller → Model → MySQL
 - MySQL 8.0.16 or later
 
 ### Step by step
-1. Clone the repository and enter the folder (use your repository's URL):
+1. Clone the repository and enter the folder:
    ```bash
-   git clone <REPOSITORY-URL>
-   cd unifecaf-flix
+   git clone https://github.com/Sponge1774/unifecaf-flix-api.git
+   cd unifecaf-flix-api
    ```
 2. Create the database and load the data. `database/script.sql` was written by the author, as instructed by the course tutor:
    ```bash
@@ -512,6 +527,8 @@ Error responses use the format `{ "erro": "message" }` (messages in Portuguese).
 .github/workflows/ci.yml            continuous integration (GitHub Actions)
 database/script.sql                 database, table and data creation
 docs/openapi.yaml                   OpenAPI 3.0 documentation (served at /docs)
+docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf
+                                    theory report (ABNT)
 postman/                            Postman test collection
 prints/                             test screenshots
 src/
@@ -533,6 +550,9 @@ LICENSE                             MIT license
 
 ## SQL script
 `database/script.sql` was written by the author, as instructed by the course tutor, and creates the `unifecaf_flix` database, the `filme` table and inserts eight movies.
+
+## Use of AI
+This project was developed with the support of the generative AI tool Claude (Anthropic) for the code structure, tests, documentation and the video script. Review, execution, testing and final decisions were made by the author. The full declaration (tool, purpose and stage) is in section 8 of the [theory report](docs/Parte_Teorica_ABNT_API_Filmes_UniFECAF_Flix.pdf), written in Portuguese.
 
 ## Author
 **Eduardo Souza Mattos** — Systems Analysis and Development, UniFECAF.
